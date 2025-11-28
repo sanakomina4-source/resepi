@@ -1,0 +1,270 @@
+/* --- Styling Utama (Desktop) --- */
+.navbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FFE08D; /* Background Kuning Muda */
+    padding : 15px 7%;
+    position: sticky; /* Agar navbar tetap di atas saat scroll */
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Sedikit bayangan */
+}
+
+/* Container untuk Logo dan Tombol Masuk */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Jarak antara logo dan tombol masuk */
+}
+
+.logo-link {
+    text-decoration: none;
+}
+
+.logo{
+    width: 150px;
+    cursor: pointer;
+}
+
+/* 🟢 Style Tombol Masuk (di sebelah Logo - Desktop) */
+.login-button {
+    text-decoration: none;
+    background-color: #DB944B; /* Warna Background Tombol */
+    color: white; /* Warna Teks */
+    padding: 8px 15px;
+    border-radius: 20px; /* Border radius yang lebih membulat */
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    white-space: nowrap; /* Pastikan teks tidak patah */
+}
+
+.login-button:hover {
+    background-color: #A36F35; /* Warna hover yang lebih gelap */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+ul {
+    list-style: none;
+    display: flex; /* Default desktop: flex row */
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+ul li{
+    margin: 0 18px; 
+    font-size: 17px;
+    font-weight: 500;
+    transition: color 0.2s, border-bottom 0.2s;
+    padding: 5px 0; 
+}
+
+ul li:hover{
+    color: #DB944B;
+    border-bottom: 3px solid #DB944B; 
+}
+
+ul li a{
+    text-decoration: none;
+    color: #DB944B; 
+    transition: color 0.2s;
+}
+
+/* Hilangkan border bottom saat hover jika bukan <li> */
+ul li a:hover {
+    color: #A36F35; 
+}
+
+/* 🟢 Style untuk ikon Tambah Resep */
+.add-recipe-link {
+    display: flex; /* Untuk menempatkan ikon dan teks dalam satu baris */
+    align-items: center;
+    gap: 4px; /* Jarak antara ikon dan teks */
+}
+
+.plus-icon {
+    font-size: 1.2em; /* Ukuran ikon '+' */
+    font-weight: 900;
+    line-height: 1; /* Agar ikon berada di tengah */
+    color: #DB944B; /* Warna ikon */
+    /* Bisa ditambahkan background atau border jika ingin lebih menonjol */
+}
+
+/* --- Burger Menu Styling (Mobile) --- */
+
+.menu-icon {
+    display: none; 
+    cursor: pointer;
+    z-index: 1001; 
+    padding: 5px; 
+}
+
+.burger-img {
+    width: 30px;
+    height: 30px;
+    filter: invert(40%) sepia(20%) saturate(600%) hue-rotate(340deg) brightness(80%); 
+}
+
+/* Sembunyikan Masuk di Mobile, karena sudah ada di list menu mobile */
+.mobile-only-login {
+    display: none;
+}
+
+/* MEDIA QUERY: Mobile/Tablet */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 10px 5%;
+    }
+
+    /* Sembunyikan Tombol Masuk di Desktop/nav-left */
+    .login-button {
+        display: none; 
+    }
+
+    /* Tampilkan ikon burger/close */
+    .menu-icon {
+        display: block; 
+    }
+    
+    /* Tampilkan Masuk di Mobile */
+    .mobile-only-login {
+        display: block;
+    }
+
+    /* Sembunyikan menu di desktop */
+    ul {
+        display: flex; 
+        position: fixed;
+        top: 0; 
+        right: -100%; 
+        width: 70%; 
+        height: 100vh; 
+        background: #F9F1E5; 
+        flex-direction: column; 
+        justify-content: flex-start; 
+        padding-top: 100px; 
+        transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+        z-index: 999;
+        box-shadow: -4px 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Saat menu memiliki class 'open', tampilkan di layar */
+    ul.open {
+        right: 0;
+    }
+
+    ul li {
+        display: block; 
+        width: 100%;
+        margin: 0;
+        padding: 15px 30px; 
+        border-bottom: 1px solid #DB944B1A; 
+    }
+    
+    /* Hapus hover effect border di mobile, ganti dengan background sederhana */
+    ul li:hover {
+        border-bottom: none;
+        background-color: #FFE08D30; 
+    }
+
+    /* Style Link di dalam menu mobile */
+    ul li a {
+        display: block;
+        width: 100%;
+        color: #DB944B;
+        font-size: 1.1em;
+        font-weight: bold;
+        padding: 5px 0;
+    }
+}
+
+/* ... (Style Utama & Logo, Nav-Left, Login-Button) ... */
+
+/* 🟢 Style Tombol Masuk (di sebelah Logo - Desktop) */
+.login-button {
+    text-decoration: none;
+    background-color: #DB944B; /* Warna Background Tombol Masuk */
+    color: white; /* Warna Teks */
+    padding: 8px 15px;
+    border-radius: 20px; 
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    white-space: nowrap; 
+}
+
+.login-button:hover {
+    background-color: #A36F35;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+
+
+ul li {
+    /* Hapus margin default, karena Tambah Resep akan di-style sebagai tombol */
+    margin: 0 18px; 
+    /* ... */
+}
+
+/* 🟢 Modifikasi untuk Tambah Resep (Di Desktop) */
+ul li .add-recipe-link {
+    /* Terapkan gaya tombol yang berbeda */
+    background-color: #cf8b3d; /* Warna background lebih gelap, misalnya */
+    color: white !important; /* Timpa warna teks default ul li a */
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    
+    /* Tambahan agar bisa dihover dan terlihat rapi */
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+ul li .add-recipe-link:hover {
+    background-color: #7E5F34; /* Warna hover yang lebih pekat */
+    color: white !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Hapus efek border-bottom pada <li> saat elemen di dalamnya adalah tombol */
+ul li:has(.add-recipe-link):hover {
+    border-bottom: none;
+}
+
+/* 🟢 Style untuk ikon Tambah Resep (Di dalam tombol) */
+.add-recipe-link .plus-icon {
+    font-size: 1.2em;
+    font-weight: 900;
+    line-height: 1;
+    color: white; /* Warna ikon disamakan dengan warna teks (putih) */
+}
+
+
+/* MEDIA QUERY: Mobile/Tablet */
+@media (max-width: 768px) {
+    /* ... */
+    
+    /* 🟢 Pastikan Tambah Resep kembali ke style list normal di mobile */
+    ul li .add-recipe-link {
+        /* Reset background dan padding yang dipakai di desktop */
+        background-color: transparent;
+        padding: 5px 0; /* Menggunakan padding default list item mobile */
+        border-radius: 0;
+        font-weight: bold;
+        color: #DB944B !important;
+    }
+    
+    ul li .add-recipe-link:hover {
+        background-color: transparent;
+        box-shadow: none;
+    }
+
+    /* Set warna ikon kembali ke warna link mobile */
+    .add-recipe-link .plus-icon {
+        color: #DB944B; 
+    }
+
+    /* ... */
+}
